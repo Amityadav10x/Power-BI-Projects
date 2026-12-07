@@ -1,54 +1,37 @@
+# Bank loan portfolio analysis
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-</head>
-<body>
- <h1>Bank Report Analysis Using Power BI</h1>
+How much has been funded, how much has been received, and which applications are charged off? This Power BI report moves from a portfolio summary to monthly and geographic comparisons and individual loan records.
 
-  <h2>About Project</h2>
-  <p>This project involves creating a comprehensive bank report analysis using Power BI to visualize and analyze critical banking metrics. Key objectives include importing and transforming bank transaction data, designing interactive dashboards to display loan applications, funded amounts, and interest rates, and segmenting customer data by demographics. The analysis provided insights into trends in loan performance, customer behavior, and regional loan distribution, enabling data-driven decision-making and strategic planning for bank managers. Detailed visualizations and filtering options enhanced the depth of the analysis, contributing to improved business intelligence.</p>
+[Open the report](Bank%20Loan%20Data%20Analysis.pbix) · [Download the template](Bank%20Loan%20Data%20Analysis.pbit) · [Source CSV](Dataset_Used/financial_loan.csv) · [Terminology](TERMINOLOGIES%20USED%20IN%20PROJECT.txt)
 
-  <h2>Screenshots</h2>
-  <div class="screenshots">
-   <img class="screenshot-img" src="https://drive.google.com/uc?export=view&id=1D_U814PG_0E116AUR6ljHGsrofn-AbTy" alt="Screenshot 1" width="900" height="400">
-<img class="screenshot-img" src="https://drive.google.com/uc?export=view&id=1OUJ_pcemmZGcUSspdlUqq7ITChx-My7C" alt="Screenshot 2" width="900" height="400">
+![Loan portfolio summary](Summery.png)
 
-  </div>
+## Findings from the full CSV
 
-  <h2>Demo</h2>
-  <p><a href="https://drive.google.com/file/d/1R0CL5O82sGh3SVlliEkQRdT4tYwMpsih/view?usp=drive_link">View Demo</a></p>
+The file contains **38,576 distinct application IDs** and a total loan amount of **435,757,075**. The status breakdown explains how the report groups loans.
 
-  <h2>Tech Stack</h2>
-  <h3>Tools:</h3>
-  <ul>
-    <li>Power BI</li>
-    <li>Excel</li>
-  </ul>
-  <h3>Database:</h3>
-  <li>MySQL</li>
+| Recorded status | Applications | Report category |
+| --- | ---: | --- |
+| Fully Paid | 32,145 | Good Loan |
+| Current | 1,098 | Good Loan |
+| Charged Off | 5,333 | Bad Loan |
 
-  <h2>Features</h2>
-  <ul>
-    <li>Interactive Dashboards: Visualize key metrics like loan applications and funded amounts.</li>
-    <li>Customer Segmentation: Analyze data by employee length, home ownership, and loan purpose.</li>
-    <li>Trend Analysis: Identify trends with monthly and state-wise analysis.</li>
-    <li>Detailed Loan Information: Filter and examine individual loans by quality, grade, and state.</li>
-  </ul>
+Charged-off loans account for **13.82%** of applications. The remaining **86.18%** includes current loans whose final repayment outcome is still open. Compare charge-off shares by grade or purpose alongside application counts.
 
-  <h2>Skills</h2>
-  <p>MySQL, Power BI, Advanced Excel</p>
+## Report views
 
-  <h2>Hi,🫡 I'm Amit!</h2>
+![Overview by period and borrower characteristics](Overview.png)
 
+![Loan-level detail](Details.png)
 
-  <p>Check out my portfolio and connect with me on LinkedIn!</p>
+[Video demo on Google Drive](https://drive.google.com/file/d/1R0CL5O82sGh3SVlliEkQRdT4tYwMpsih/view?usp=drive_link)
 
-  <ul>
-    <li><a href="https://amityadav10x.github.io/Portfolio_Website/index.html"><img src="https://img.shields.io/badge/my_portfolio-000?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Portfolio Badge"></a></li>
-    <li><a href="https://www.linkedin.com/in/amit-yadav-417bb5288?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><img src="https://img.shields.io/badge/linkedin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn Badge"></a></li>
+## Reproduce the report
 
+Open the PBIX in Power BI Desktop or start with the template. In Power Query, point `financial_loan` to the bundled CSV and refresh. Check the issue dates against the calendar before comparing month-to-date and prior-month-to-date measures.
 
+With filters cleared, reconcile total funding to the sum of `loan_amount` and receipts to the sum of `total_payment`. Count applications by `loan_status` to reproduce the table.
+
+---
+
+**Amit Yadav** · [Portfolio](https://amityadav-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/yadavamit10x) · [GitHub](https://github.com/Amityadav10x)
