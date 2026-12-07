@@ -1,99 +1,53 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   
-</head>
-<body>
-    <header>
-        <h1>Goodcabs Transportation Analysis</h1>
-    </header>
+# Goodcabs | Ride-Sharing Operations Analysis
 
-<section id="project-overview">
-        <h2>Project Overview</h2>
-        <p>This project was completed as part of the Codebasics RPC13 Resume Challenge. The analysis focuses on understanding operational efficiency, passenger behaviors, and business opportunities for Goodcabs in Tier 2 cities using multiple datasets. The project leverages Power BI for interactive dashboards and SQL for data preparation and insights generation. </p>
-    </section>
+This Codebasics Resume Project Challenge 13 case study uses SQL and Power BI to examine trip demand, fare revenue, passenger mix and operating targets for Goodcabs across ten Tier 2 cities. The data covers January through June 2024.
 
- <section id="key-features">
-        <h2>Key Features</h2>
-        <ul>
-            <li>Interactive multi-page Power BI dashboard for exploring key metrics and trends.</li>
-            <li>SQL-based data analysis for deriving detailed insights and ensuring data accuracy.</li>
-            <li>Recommendations for strategic decision-making in operations, partnerships, and customer engagement.</li>
-        </ul>
-    </section>
+![Goodcabs Power BI dashboard preview](1.png)
 
- <section id="datasets-used">
-        <h2>Datasets Used</h2>
-        <ul>
-            <li><strong>fact_trips:</strong> Contains details on trip distance, fare, and ratings.</li>
-            <li><strong>monthly_target_new_passengers:</strong> Targets for new passengers by city and month.</li>
-            <li><strong>monthly_target_trips:</strong> Targeted trip volumes for each city and month.</li>
-            <li><strong>fact_passenger_summary:</strong> Summary of new, repeat, and total passengers by city and month.</li>
-            <li><strong>dim_city:</strong> Metadata for city IDs and names.</li>
-            <li><strong>dim_date:</strong> Date information including weekdays and months.</li>
-            <li><strong>dim_repeat_trip_distribution:</strong> Frequency of repeat trips by city and trip count.</li>
-        </ul>
-    </section>
+![Goodcabs report view 2](2.png)
 
-<section id="dashboard">
-    <h2>Dashboard</h2>
-    <p>Below is an image of the interactive dashboard showcasing key insights.</p>
-    <img src="https://drive.google.com/uc?export=view&id=1rkZPBTJqevTUPlxyksQYUDWLOm-t21uk" alt="Dashboard Image" style="width:100%; height:auto;">
-    <img src="https://drive.google.com/uc?export=view&id=1dBAS4kFFubeYa5MLTkzpmvxtN7LbDT3J" alt="Dashboard Image" style="width:100%; height:auto;">
-    <img src="https://drive.google.com/uc?export=view&id=1AZrZLyvrzkmW-T6MQuY7CCVpQrepXmgA" alt="Dashboard Image" style="width:100%; height:auto;">
-    <img src="https://drive.google.com/uc?export=view&id=1Wa7zoUICAoyDuUhno_2jcCJ9Ce2cl_rA" alt="Dashboard Image" style="width:100%; height:auto;">
-    <img src="https://drive.google.com/uc?export=view&id=1kdpP69Y_2hrzmYoPe9QIf69Rkhr4lF1B" alt="Dashboard Image" style="width:100%; height:auto;">
-</section>
+![Goodcabs report view 3](3.png)
 
+![Goodcabs report view 4](4.png)
 
+![Goodcabs report view 5](5.png)
 
-  <section id="key-findings">
-        <h2>Key Findings and Insights</h2>
-        <ul>
-            <li><strong>Revenue Growth:</strong> Achieved an 11% increase in monthly revenue, with actionable insights to improve further.</li>
-            <li><strong>Repeat Passenger Trends:</strong> High repeat passenger loyalty in tourism-centric cities compared to business-centric ones.</li>
-            <li><strong>Demand Patterns:</strong> Seasonal peaks in tourist cities, while business-focused cities showed consistent demand.</li>
-            <li><strong>Passenger Ratings:</strong> Repeat passengers tend to rate drivers higher compared to new passengers, suggesting enhanced loyalty.</li>
-            <li><strong>Underperforming Cities:</strong> Identified cities that consistently miss trip and passenger targets, enabling focused interventions.</li>
-        </ul>
-    </section>
+## What the data shows
 
- <section id="recommendations">
-        <h2>Recommendations</h2>
-        <ul>
-            <li>Introduce eco-friendly initiatives like integrating electric vehicles to appeal to environmentally conscious customers.</li>
-            <li>Build partnerships with hotels, malls, and event venues in high-tourism cities to drive demand.</li>
-            <li>Expand data collection on customer demographics, trip purposes, and seasonal trends for refined analytics.</li>
-            <li>Enhance marketing efforts during peak tourism seasons and festivals for targeted cities.</li>
-            <li>Deploy targeted campaigns in underperforming cities to boost trip volumes and new passenger acquisition.</li>
-        </ul>
-    </section>
+- The trip file contains **425,903 trips** with distinct trip IDs. February had the highest recorded monthly fare revenue at **19,859,356**, up **7.6%** from January's **18,454,142**. June recorded **15,357,284**. These are sums of the recorded fare amounts.
+- **248,905 trips (58.4%)** are labelled `repeated` in the trip file. This is a trip-level share. The report's passenger-based repeat rate uses repeat passengers divided by total passengers from the monthly passenger summary.
 
-  <section id="dashboard-links">
-        <h2>Interactive Dashboard and Insights</h2>
-        <p>Explore the full interactive dashboard and quick insights:</p>
-        <ul>
-            <li><a href="https://app.powerbi.com/groups/me/reports/5b6ffb4d-7a9c-42a2-ba7b-f48b698333bb/62898ee0d6c892c925b6?experience=power-bi">Interactive Dashboard</a></li>
-            <li><a href="https://app.powerbi.com/groups/me/insights/8e4f926b-5759-4d7d-a7ff-57dc9ac57ca9?insightsSource=Desktop&experience=power-bi">Quick Insights</a></li>
-        </ul>
-    </section>
+Use the city and month views to investigate where demand fell and whether the change came from fewer trips or lower fares per trip. Compare results with the city-month trip and new-passenger targets before deciding where to test acquisition campaigns or adjust operating capacity.
 
-<section id="contact">
-    <h2>Contact</h2>
-    <p>If you have any questions or feedback regarding this project, feel free to reach out!</p>
-    <ul>
-        <li><strong>Email:</strong> <a href="mailto:Amityadav10x@gmail.com">Gmail</a></li>
-        <li><strong>LinkedIn:</strong> <a href="www.linkedin.com/in/amit-yadav-10x">Amit Yadav</a></li>
-        <li><strong>GitHub:</strong> <a href="https://github.com/amityadav10x">GitHub Profile</a></li>
-        <li><strong>Project Portfolio:</strong> <a href="https://amityadav10x.github.io/Portfolio_Website/">Project Portfolio</a></li>
-    </ul>
-</section>
+## Data and files
 
+The input CSVs come from the Codebasics challenge and are bundled in [csv_files](csv_files).
 
-   <footer>
-        <p><strong>Skills Showcased:</strong> Power BI, SQL, Data Visualization, Data Analysis, Data Collection</p>
-    </footer>
-</body>
-</html>
+| File | Grain and contents |
+| --- | --- |
+| [fact_trips.csv](csv_files/fact_trips.csv) | One row per trip with city, date, passenger type, distance, fare and ratings |
+| [fact_passenger_summary.csv](csv_files/fact_passenger_summary.csv) | City and month totals for new, repeat and total passengers |
+| [dim_repeat_trip_distribution.csv](csv_files/dim_repeat_trip_distribution.csv) | Passenger counts by city, month and repeat-trip frequency band |
+| [dim_city.csv](csv_files/dim_city.csv), [dim_date.csv](csv_files/dim_date.csv) | City and daily calendar reference tables |
+| [monthly_target_trips.csv](csv_files/monthly_target_trips.csv), [monthly_target_new_passengers.csv](csv_files/monthly_target_new_passengers.csv) | Targets at city-month grain |
+| [city_target_passenger_rating.csv](csv_files/city_target_passenger_rating.csv) | Average passenger rating target by city |
+
+## Open the report
+
+1. Download or clone the repository and open [Resume Challenge 13.pbit](Resume%20Challenge%2013.pbit) in Power BI Desktop.
+2. In Power Query, change the local source paths to the matching files in your copy of `csv_files`. Apply the changes and refresh.
+3. Use the city, repeat-passenger, month and comparison pages to explore the report. The screenshots above provide a browser preview.
+
+## Review the SQL
+
+[Transport And Mobility Data Analysis.sql](Transport%20And%20Mobility%20Data%20Analysis.sql) contains T-SQL-style exploratory queries for demand, fare, ratings and target tracking. [Tables.sql](Tables.sql) contains table previews. Create and populate the tables in SQL Server from the CSV headers before running individual statements. If your loader preserves `distance_travelled(km)`, map it to `distance_travelled_km` or update the query references.
+
+To reproduce the headline figures, count distinct trip IDs, sum fare by calendar month and divide the count of trips labelled `repeated` by the trip count. For target comparisons, aggregate actuals by city and month before joining on both keys. The exploratory target query currently joins on city alone. The highest-repeat-rate query uses `MAX` over a flag, and the template's repeat-rating filters look for `repeat` while the CSV uses `repeated`. Reconcile these measures before using their outputs.
+
+## Interactive report
+
+[Power BI report](https://app.powerbi.com/groups/me/reports/5b6ffb4d-7a9c-42a2-ba7b-f48b698333bb/62898ee0d6c892c925b6?experience=power-bi) · [Quick insights](https://app.powerbi.com/groups/me/insights/8e4f926b-5759-4d7d-a7ff-57dc9ac57ca9?insightsSource=Desktop&experience=power-bi) · Workspace access may be required.
+
+---
+
+**Amit Yadav** · [Portfolio](https://amityadav-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/yadavamit10x) · [GitHub](https://github.com/Amityadav10x)
