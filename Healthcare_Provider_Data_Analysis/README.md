@@ -1,56 +1,36 @@
+# Healthcare Navigator Dashboard
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body>
-    <h1>Healthcare Navigator Dashboard</h1>
-    <h2>Overview</h2>
-    <p>This project is an interactive healthcare navigator dashboard designed to provide a comprehensive view of various healthcare metrics. The dashboard integrates multiple data sources to present insights on billing, costs, patient satisfaction, common diagnoses, and more.</p>
-    <h2>Features</h2>
-    <ul>
-        <li><strong>Billing and Costs</strong>: Displays detailed billing amounts, medication costs, treatment costs, insurance coverage, and room charges.</li>
-        <li><strong>Patient Insights</strong>: Visualizes the number of patients seen by each doctor, patient satisfaction scores, and most common diagnoses.</li>
-        <li><strong>Department Metrics</strong>: Provides statistics on emergency visits by department and billing amounts by procedure and department.</li>
-        <li><strong>Geographical Data</strong>: Shows billing amounts by city and state.</li>
-    </ul>
-    <h2>Interactive Filters</h2>
-    <p>The dashboard includes filters for:</p>
-    <ul>
-        <li><strong>Gender</strong>: Allows users to filter data based on patient gender.</li>
-        <li><strong>Month</strong>: Enables month-wise data filtering.</li>
-        <li><strong>City</strong>: Provides a breakdown of billing amounts by different cities.</li>
-        <li><strong>State</strong>: Displays data filtered by state.</li>
-    </ul>
-    <h2>Technologies Used</h2>
-    <ul>
-        <li><strong>Data Visualization</strong>: Various charts and graphs to represent data clearly.</li>
-        <li><strong>Interactivity</strong>: User-friendly filters to customize the view.</li>
-    </ul>
-    <h2>Learnings</h2>
-    <p>Creating this dashboard provided insights into:</p>
-    <ul>
-        <li>Effective data integration and visualization techniques.</li>
-        <li>Understanding and analyzing healthcare metrics.</li>
-        <li>Building interactive and user-friendly data dashboards.</li>
-    </ul>
-    <h2>How to Use</h2>
-    <ol>
-        <li>Clone the repository.</li>
-        <li>Install necessary dependencies.</li>
-        <li>Run the dashboard application.</li>
-    </ol>
-    <p>Explore the interactive visualizations to gain insights into healthcare data and metrics.</p>
-    <h2>Screenshots</h2>
-    <img src="https://drive.google.com/uc?id=1VPbfYfx5DAONPywO5GU7ToxZZxTBHX6z" alt="Screenshot 1">
-    <img src="https://drive.google.com/uc?id=1x9bnQfR9PhZLNF_C7zfUyoHqB6Bh7dIY" alt="Screenshot 2">
-    <h2>Embedded PowerPoint Presentation</h2>
-<a href="https://docs.google.com/presentation/d/17SB9NgSPgpY2ii_5sraxKpDs9tagrICU/edit?usp=drive_link" target="_blank">
-    Click here to see demo.
-</a> 
+How do patient activity, charges and insurance coverage vary by department and provider? This Power BI report brings eight CSVs together to explore billing, emergency visits, length of stay and patient satisfaction.
 
+[Power BI template](HealthCare%20Data%20Analysis.pbit) · [Source tables](Dataset%20Used) · [Dashboard requirements](Dashboard%20Requirements.pdf) · [Presentation](Microsoft-Power--BI-Storytelling.pptx)
 
-</body>
-</html>
+![Healthcare overview](Dashboars%201.png)
+
+## Patients and visits
+
+The visits file contains **5,000 rows and 4,973 distinct patient IDs**. A patient can appear on multiple rows, so the denominator matters when comparing departments.
+
+| Measure | How to interpret it |
+| --- | --- |
+| Total Patient | Distinct patient IDs in the current filter context |
+| Total Billing Amount | Treatment costs plus medication costs and room charges |
+| Average billing amount per visit | The current DAX divides total billing by distinct patients. Interpret the displayed value as billing per patient. For a visit average, use the visit count after confirming one row per visit. |
+
+![Detailed report](dashboard2.png)
+
+## Data model
+
+The visits table connects activity and charges to patient, provider, department, diagnosis, procedure and insurance data. The cities table supports geographic analysis. Use the relationship diagram to trace how a location or department filter reaches the visits table.
+
+![Relationships among the data tables](Relationships%20Among%20Data%20Tables.png)
+
+## Open and validate
+
+1. Download this folder and open the template in Power BI Desktop.
+2. In Power Query, point each CSV source to the matching file in `Dataset Used`. Apply changes and refresh.
+3. Clear report filters and compare the patient count with a distinct count of `Patient ID` in [visits.csv](Dataset%20Used/visits.csv).
+4. Compare emergency activity and billing by department. Check patient volume alongside totals before interpreting differences.
+
+---
+
+**Amit Yadav** · [Portfolio](https://amityadav-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/yadavamit10x) · [GitHub](https://github.com/Amityadav10x)
